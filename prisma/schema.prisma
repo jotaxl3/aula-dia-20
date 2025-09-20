@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Products {
+
+ id      Int        @id @default(autoincrement())
+ name    String     @db.VarChar(200)
+ value   Decimal    @db.Decimal @default(0)
+ size    String     @db.VarChar(200)
+}
+
+model Marca {
+ id      Int        @id @default(autoincrement())
+ name    String     @db.VarChar(200)
+}
+
+model Forma_de_pagamento {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(200)
+}
+
+model Promocoes {
+  id        Int           @id @default(autoincrement())
+  name      String        @db.VarChar(200)
+  value     Decimal       @db.Decimal
+  start_date DateTime     @default(now())
+  end_date DateTime     
+}
+
+model Estado {
+  id    Int     @id @default(autoincrement())
+  nome  String  @db.VarChar(100)
+  preco   Decimal @db.Decimal
+  estado  String  @db.VarChar(10)
+  }
+ 
+model Categoria {
+  id        Int           @id @default(autoincrement())
+  name      String        @db.VarChar(200)
+}
+
+model Status_pedido {
+  id        Int           @id @default(autoincrement())
+  nome      String        @db.VarChar(200)
+}
+
+model Endereco_de_entrega {
+  id          Int           @id @default(autoincrement())
+  endereco    String        @db.VarChar(200)
+  bairro      String        @db.VarChar(200)
+  cidade      String        @db.VarChar(200)
+  cep         String        @db.VarChar(20)
+  complemento String        @db.VarChar(200)
+  Pedidos     Pedidos[]
+  Usuarios    Usuarios[]
+}
+
+model Genero {
+  id        Int             @id @default(autoincrement())
+  name      String          @db.VarChar(200)
+  Usuarios  Usuarios[]
+}
+
+model Pedidos {
+  id                     Int                  @id @default(autoincrement())
+  rastreamento           String               @db.VarChar(50) @default(uuid())
+  endereco_de_entrega_id Int
+  endereco_de_entrega    Endereco_de_entrega  @relation(fields: [endereco_de_entrega_id], references: [id])
+}
+model Usuarios {
+  id         Int           @id @default(autoincrement())
+  nome       String        @db.VarChar(200)
+  cpf        String        @db.VarChar(200)
+  email      String        @db.VarChar(200)
+  celular    String        @db.VarChar(200)
+  endereco_de_entrega_id Int
+  endereco_de_entrega    Endereco_de_entrega  @relation(fields: [endereco_de_entrega_id], references: [id])
+  genero_id Int
+  genero    Genero  @relation(fields: [genero_id], references: [id])
+}
+

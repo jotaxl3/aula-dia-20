@@ -1,0 +1,25 @@
+{
+  "name": "23-08-2025",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch app.js",
+    "testjest" : "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.15.0",
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.3",
+    "prisma": "^6.15.0"
+  },
+  "devDependencies": {
+    "jest": "^30.1.3"
+  }
+}
